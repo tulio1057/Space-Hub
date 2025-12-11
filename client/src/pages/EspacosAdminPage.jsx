@@ -227,7 +227,7 @@ const EspacosAdminPage = () => {
   const fetchEspacos = async () => {
     try {
       setLoading(true);
-      const res = await api.get("/espacos");
+      const res = await api.get("/api/espacos");
       setEspacos(res.data.dados || res.data);
       setError("");
     } catch (error) {
@@ -262,7 +262,7 @@ const EspacosAdminPage = () => {
     if (!window.confirm('Tem certeza que deseja excluir este espaço?')) return;
     
     try {
-      await api.delete(`/espacos/${id}`);
+      await api.delete(`/api/espacos/${id}`);
       setSuccess('Espaço excluído com sucesso!');
       fetchEspacos();
     } catch (error) {
@@ -278,10 +278,10 @@ const EspacosAdminPage = () => {
 
     try {
       if (isEditing) {
-        await api.put(`/espacos/${selectedId}`, formData);
+        await api.put(`/api/espacos/${selectedId}`, formData);
         setSuccess('Espaço atualizado com sucesso!');
       } else {
-        await api.post('/espacos', formData);
+        await api.post('/api/espacos', formData);
         setSuccess('Espaço criado com sucesso!');
       }
 

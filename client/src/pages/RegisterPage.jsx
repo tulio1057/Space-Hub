@@ -163,7 +163,7 @@ const RegisterPage = () => {
     setLoading(true);
 
     try {
-      const response = await api.post('/usuarios/register', {
+      const response = await api.post('/api/usuarios/register', {
         nome: formData.nome,
         email: formData.email,
         senha: formData.senha

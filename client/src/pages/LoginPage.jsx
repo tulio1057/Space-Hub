@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import useAuth from '../hooks/useAuth';
 import { Button } from '../components/ui/Button';
-import { Input, Label, FormGroup, ErrorMessage } from '../components/ui/Input';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '../components/ui/Card';
+import { Input, Label, FormGroup } from '../components/ui/Input';
+import { Card, CardContent, CardHeader, CardFooter } from '../components/ui/Card';
 import { LogIn, Mail, Lock, AlertCircle } from 'lucide-react';
 
 const LoginContainer = styled.div`
@@ -88,10 +88,12 @@ const LoginPage = () => {
 
     try {
       const user = await login(email, senha);
+      
+      // CORREÇÃO: Redireciona corretamente
       if (user.role === 'admin') {
         navigate('/admin/espacos');
       } else {
-        navigate('/');
+        navigate('/agenda'); // ✅ Mudou de '/' para '/agenda'
       }
     } catch (err) {
       setError(err.message || 'Erro ao fazer login. Verifique suas credenciais.');

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
@@ -627,20 +627,18 @@ const AgendaPage = () => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
   
+  // ESTADOS - INICIALIZE COM ARRAYS VAZIOS
   const [espacos, setEspacos] = useState([]);
   const [reservas, setReservas] = useState([]);
   const [loading, setLoading] = useState(true);
-  
-  // Estados para filtros
   const [selectedEspaco, setSelectedEspaco] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTipos, setSelectedTipos] = useState([]);
-  
-  // Estados para modal
   const [showModal, setShowModal] = useState(false);
   const [modalError, setModalError] = useState("");
   const [modalSuccess, setModalSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   
   const [formData, setFormData] = useState({
     espacoId: "",
@@ -649,81 +647,90 @@ const AgendaPage = () => {
     proposito: "",
     participantes: "",
   });
-  
-  // Estado para dropdown do usuário
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
-  // Carrega dados iniciais
+  // VERIFICAÇÃO DE AUTENTICAÇÃO
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate("/login");
+    }
+  }, [isAuthenticated, navigate]);
+
+  // CARREGA DADOS INICIAIS
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [espacosResponse, reservasResponse] = await Promise.all([
-          api.get("/espacos"),
-          api.get("/reservas")
-        ]);
+        setLoading(true);
         
-        setEspacos(espacosResponse.data.dados || espacosResponse.data);
-        setReservas(reservasResponse.data.dados || reservasResponse.data);
+        const espacosResponse = await api.get("/api/espacos");
+        const espacosData = espacosResponse.data.dados || espacosResponse.data;
+        setEspacos(Array.isArray(espacosData) ? espacosData : []);
+        
+        const reservasResponse = await api.get("/api/reservas");
+        const reservasData = reservasResponse.data.dados || reservasResponse.data;
+        setReservas(Array.isArray(reservasData) ? reservasData : []);
+        
       } catch (error) {
         console.error("Erro ao carregar dados:", error);
+        setEspacos([]);
+        setReservas([]);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchData();
-  }, []);
+    if (isAuthenticated) {
+      fetchData();
+    }
+  }, [isAuthenticated]);
 
-  // Função para recarregar reservas
   const reloadReservas = async () => {
     try {
-      const response = await api.get("/reservas");
-      setReservas(response.data.dados || response.data);
+      const response = await api.get("/api/reservas");
+      const reservasData = response.data.dados || response.data;
+      setReservas(Array.isArray(reservasData) ? reservasData : []);
     } catch (error) {
       console.error("Erro ao recarregar reservas:", error);
     }
   };
 
-  // Filtra reservas baseado nos filtros selecionados
-  const filteredReservas = reservas.filter((reserva) => {
-    if (selectedEspaco !== "all" && reserva.espacoId !== selectedEspaco) {
-      return false;
-    }
+  // FILTRAGEM COM useMemo
+  const filteredReservas = useMemo(() => {
+    if (!Array.isArray(reservas)) return [];
+    
+    return reservas.filter((reserva) => {
+      if (selectedEspaco !== "all" && reserva.espacoId !== selectedEspaco) {
+        return false;
+      }
 
-    const espaco = espacos.find((e) => e._id === reserva.espacoId);
-    if (
-      selectedTipos.length > 0 &&
-      espaco &&
-      !selectedTipos.includes(espaco.tipo)
-    ) {
-      return false;
-    }
+      const espaco = espacos.find((e) => e._id === reserva.espacoId);
+      if (selectedTipos.length > 0 && espaco && !selectedTipos.includes(espaco.tipo)) {
+        return false;
+      }
 
-    if (
-      searchTerm &&
-      !reserva.proposito?.toLowerCase().includes(searchTerm.toLowerCase())
-    ) {
-      return false;
-    }
+      if (searchTerm && !reserva.proposito?.toLowerCase().includes(searchTerm.toLowerCase())) {
+        return false;
+      }
 
-    return true;
-  });
+      return true;
+    });
+  }, [reservas, selectedEspaco, espacos, selectedTipos, searchTerm]);
 
-  // Prepara eventos para o calendário
-  const events = filteredReservas.map((reserva) => {
-    const espaco = espacos.find((e) => e._id === reserva.espacoId);
+  const events = useMemo(() => {
+    if (!Array.isArray(filteredReservas)) return [];
+    
+    return filteredReservas.map((reserva) => {
+      const espaco = espacos.find((e) => e._id === reserva.espacoId);
+      return {
+        title: `${espaco?.nome || "Espaço"}: ${reserva.proposito || ""}`,
+        start: new Date(reserva.inicio),
+        end: new Date(reserva.fim),
+        resource: reserva,
+        usuario: reserva.usuarioId,
+        espaco,
+      };
+    });
+  }, [filteredReservas, espacos]);
 
-    return {
-      title: `${espaco?.nome || "Espaço"}: ${reserva.proposito || ""}`,
-      start: new Date(reserva.inicio),
-      end: new Date(reserva.fim),
-      resource: reserva,
-      usuario: reserva.usuarioId,
-      espaco,
-    };
-  });
-
-  // Estiliza eventos no calendário
   const eventStyleGetter = (event) => {
     const espaco = espacos.find((e) => e._id === event.resource.espacoId);
     const tipo = espaco?.tipo || "default";
@@ -740,11 +747,9 @@ const AgendaPage = () => {
       default: "#a0aec0",
     };
 
-    const backgroundColor = colors[tipo] || colors.default;
-
     return {
       style: {
-        backgroundColor,
+        backgroundColor: colors[tipo] || colors.default,
         borderRadius: "8px",
         border: "none",
         color: "white",
@@ -755,19 +760,17 @@ const AgendaPage = () => {
     };
   };
 
-  // Extrai tipos únicos de espaços
-  const tiposUnicos = [...new Set(espacos.map(e => e.tipo))];
+  const tiposUnicos = useMemo(() => {
+    if (!Array.isArray(espacos)) return [];
+    return [...new Set(espacos.map(e => e.tipo))];
+  }, [espacos]);
 
-  // Manipula filtros por tipo
   const toggleTipoFilter = (tipo) => {
     setSelectedTipos(prev => 
-      prev.includes(tipo) 
-        ? prev.filter(t => t !== tipo)
-        : [...prev, tipo]
+      prev.includes(tipo) ? prev.filter(t => t !== tipo) : [...prev, tipo]
     );
   };
 
-  // Manipula mudanças no formulário
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -775,7 +778,6 @@ const AgendaPage = () => {
     });
   };
 
-  // Valida reserva
   const validateReservation = () => {
     if (!formData.espacoId) {
       setModalError("Selecione um espaço para reserva");
@@ -803,16 +805,13 @@ const AgendaPage = () => {
     });
 
     if (conflito) {
-      setModalError(
-        "Já existe uma reserva neste horário para o espaço selecionado"
-      );
+      setModalError("Já existe uma reserva neste horário para o espaço selecionado");
       return false;
     }
 
     return true;
   };
 
-  // Submete reserva
   const handleSubmit = async (e) => {
     e.preventDefault();
     setModalError("");
@@ -823,7 +822,7 @@ const AgendaPage = () => {
     setSubmitting(true);
     
     try {
-      await api.post("/reservas", {
+      await api.post("/api/reservas", {
         espacoId: formData.espacoId,
         usuarioId: user?._id,
         inicio: formData.inicio,
@@ -845,19 +844,16 @@ const AgendaPage = () => {
       }, 1500);
     } catch (error) {
       setModalError(error.response?.data?.message || "Erro ao fazer reserva");
-      console.error("Erro ao fazer reserva:", error);
     } finally {
       setSubmitting(false);
     }
   };
 
-  // Função para logout
   const handleLogout = () => {
     logout();
     navigate("/login");
   };
 
-  // Obter inicial do usuário
   const getUserInitial = () => {
     if (!user?.nome) return "U";
     return user.nome.charAt(0).toUpperCase();
