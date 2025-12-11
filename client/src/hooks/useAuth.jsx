@@ -30,7 +30,8 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, senha) => {
     try {
-      const res = await api.post("/usuarios/login", { email, senha });
+      // CORRIGIDO: Adicionado /api/ antes
+      const res = await api.post("/api/usuarios/login", { email, senha });
       const loggedUser = res.data;
       
       setUser(loggedUser);
@@ -49,7 +50,8 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (nome, email, senha) => {
     try {
-      const res = await api.post("/usuarios/register", { nome, email, senha });
+      // CORRIGIDO: Adicionado /api/ antes
+      const res = await api.post("/api/usuarios/register", { nome, email, senha });
       const registeredUser = res.data;
       
       setUser(registeredUser);
@@ -75,8 +77,10 @@ export const AuthProvider = ({ children }) => {
   const isAuthenticated = !!user;
   const isAdmin = isAuthenticated && user?.role === "admin";
 
+  // Removido o return null para loading - isso estava bloqueando a renderização
+  // Em vez disso, mostra um loader ou nada
   if (loading) {
-    return null;
+    return <div>Carregando...</div>; // Ou null se preferir
   }
 
   return (

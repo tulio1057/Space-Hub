@@ -75,3 +75,80 @@ exports.loginUsuario = async (req, res) => {
     });
   }
 };
+
+exports.listarUsuarios = async (req, res) => {
+  try {
+    const usuarios = await Usuario.find({}).select("-senha");
+    res.status(200).json({
+      sucesso: true,
+      contagem: usuarios.length,
+      dados: usuarios,
+    });
+  } catch (error) {
+    res.status(500).json({
+      sucesso: false,
+      erro: "Erro ao buscar os usuários.",
+    });
+  }
+};
+
+exports.atualizarUsuario = async (req, res) => {
+  try {
+    // Verificar se usuário existe
+    const usuario = await Usuario.findById(req.params.id);
+    if (!usuario) {
+      return res.status(404).json({
+        sucesso: false,
+        erro: "Usuário não encontrado.",
+      });
+    }
+
+    // Preparar dados para atualização (remover campos sensíveis)
+    const dadosAtualizados = { ...req.body };
+    delete dadosAtualizados.senha;
+    delete dadosAtualizados.role;
+
+    // Atualizar usuário
+    const usuarioAtualizado = await Usuario.findByIdAndUpdate(
+      req.params.id,
+      dadosAtualizados,
+      {
+        new: true,
+        runValidators: true,
+      }
+    ).select("-senha");
+
+    res.status(200).json({
+      sucesso: true,
+      dados: usuarioAtualizado,
+    });
+  } catch (error) {
+    res.status(500).json({
+      sucesso: false,
+      erro: error.message,
+    });
+  }
+};
+
+exports.deletarUsuario = async (req, res) => {
+  try {
+    const usuario = await Usuario.findByIdAndDelete(req.params.id);
+
+    if (!usuario) {
+      return res.status(404).json({
+        sucesso: false,
+        erro: "Usuário não encontrado.",
+      });
+    }
+
+    res.status(200).json({
+      sucesso: true,
+      mensagem: "Usuário deletado com sucesso.",
+    });
+  } catch (error) {
+    res.status(500).json({
+      sucesso: false,
+      erro: "Erro ao deletar o usuário.",
+    });
+  }
+};

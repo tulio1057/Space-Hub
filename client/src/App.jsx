@@ -17,6 +17,10 @@ import PrivateRoute from './components/auth/PrivateRoute';
 import DashboardPage from './pages/DashboardPage';
 import ProfilePage from './pages/ProfilePage';
 
+// NOVAS PÁGINAS DE ADMIN (precisa criar)
+import DashboardAdminPage from './pages/DashboardAdminPage';
+import UsuariosAdminPage from './pages/UsuariosAdminPage';
+
 // Componente Layout Principal
 const MainLayout = ({ children }) => {
   return (
@@ -46,7 +50,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
-            {/* Rotas Protegidas com Layout Completo */}
+            {/* Rotas Protegidas para Usuários Comuns */}
             <Route path="/dashboard" element={
               <PrivateRoute>
                 <MainLayout>
@@ -59,6 +63,23 @@ function App() {
               <PrivateRoute>
                 <MainLayout>
                   <ProfilePage />
+                </MainLayout>
+              </PrivateRoute>
+            } />
+
+            {/* ROTAS DE ADMINISTRAÇÃO */}
+            <Route path="/admin/dashboard" element={
+              <PrivateRoute adminOnly={true}>
+                <MainLayout>
+                  <DashboardAdminPage />
+                </MainLayout>
+              </PrivateRoute>
+            } />
+
+            <Route path="/admin/usuarios" element={
+              <PrivateRoute adminOnly={true}>
+                <MainLayout>
+                  <UsuariosAdminPage />
                 </MainLayout>
               </PrivateRoute>
             } />
