@@ -14,7 +14,6 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import EspacosAdminPage from './pages/EspacosAdminPage';
 import PrivateRoute from './components/auth/PrivateRoute';
-import DashboardPage from './pages/DashboardPage';
 import ProfilePage from './pages/ProfilePage';
 
 // NOVAS PÁGINAS DE ADMIN (precisa criar)
@@ -51,13 +50,6 @@ function App() {
             <Route path="/register" element={<RegisterPage />} />
 
             {/* Rotas Protegidas para Usuários Comuns */}
-            <Route path="/dashboard" element={
-              <PrivateRoute>
-                <MainLayout>
-                  <DashboardPage />
-                </MainLayout>
-              </PrivateRoute>
-            } />
 
             <Route path="/profile" element={
               <PrivateRoute>

@@ -7,7 +7,6 @@ const api = axios.create({
   baseURL: API_URL,
 });
 
-// Opcional: Interceptor para adicionar o token JWT em todas as requisições
 api.interceptors.request.use(
   (config) => {
     // Obter o token do localStorage

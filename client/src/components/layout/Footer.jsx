@@ -107,16 +107,8 @@ const Footer = () => {
           </p>
           <ContactItem>
             <Building size={18} />
-            <span>Empresa XYZ</span>
+            <span>Empresa Tj</span>
           </ContactItem>
-        </FooterSection>
-
-        <FooterSection>
-          <h3>Links Rápidos</h3>
-          <FooterLink href="/">Agenda</FooterLink>
-          <FooterLink href="/minhas-reservas">Minhas Reservas</FooterLink>
-          <FooterLink href="/espacos">Espaços Disponíveis</FooterLink>
-          <FooterLink href="/sobre">Sobre o Sistema</FooterLink>
         </FooterSection>
 
         <FooterSection>
@@ -135,13 +127,6 @@ const Footer = () => {
           </ContactItem>
         </FooterSection>
 
-        <FooterSection>
-          <h3>Suporte</h3>
-          <FooterLink href="/ajuda">Central de Ajuda</FooterLink>
-          <FooterLink href="/faq">Perguntas Frequentes</FooterLink>
-          <FooterLink href="/contato">Fale Conosco</FooterLink>
-          <FooterLink href="/politica">Política de Privacidade</FooterLink>
-        </FooterSection>
       </FooterContent>
 
       <FooterBottom>
