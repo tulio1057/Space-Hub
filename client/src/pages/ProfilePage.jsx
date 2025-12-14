@@ -1,15 +1,13 @@
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import styled from 'styled-components';
 import useAuth from '../hooks/useAuth';
-import PageContainer from '../components/layout/PageContainer';
 import { Button } from '../components/ui/Button';
-import { Input, Label, FormGroup, Textarea, ErrorMessage } from '../components/ui/Input';
+import { Input, Label, FormGroup, Textarea} from '../components/ui/Input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/Card';
 import { 
   User, 
   Mail, 
   Phone, 
-  MapPin, 
   Calendar, 
   Shield, 
   Key, 
@@ -21,16 +19,11 @@ import {
   Edit2,
   Lock,
   Building,
-  Clock,
-  Home,
   Calendar as CalendarIcon,
   Users,
   Settings,
   LogOut,
   ChevronDown,
-  BarChart,
-  Package,
-  FileText
 } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
 
@@ -39,7 +32,6 @@ const ProfileContainer = styled.div`
   margin: 0 auto;
 `;
 
-// ========== NAVBAR ==========
 const Navbar = styled.nav`
   background: white;
   border-bottom: 1px solid ${props => props.theme.colors.neutral[200]};
@@ -198,7 +190,6 @@ const DropdownHeader = styled.div`
   letter-spacing: 0.05em;
 `;
 
-// ========== PROFILE HEADER ==========
 const ProfileHeader = styled.div`
   display: flex;
   align-items: center;
@@ -403,27 +394,6 @@ const ActivityItem = styled.div`
   }
 `;
 
-const ActivityContent = styled.div`
-  flex: 1;
-  
-  h4 {
-    font-size: 0.875rem;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    color: ${props => props.theme.colors.neutral[900]};
-  }
-  
-  p {
-    font-size: 0.75rem;
-    color: ${props => props.theme.colors.neutral[500]};
-  }
-`;
-
-const ActivityTime = styled.div`
-  font-size: 0.75rem;
-  color: ${props => props.theme.colors.neutral[400]};
-`;
-
 const ProfilePage = () => {
   const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
@@ -448,27 +418,6 @@ const ProfilePage = () => {
     novaSenha: '',
     confirmarSenha: '',
   });
-  
-  const [userStats, setUserStats] = useState({
-    totalReservas: 0,
-    reservasMes: 0,
-    horasTotais: 0,
-    espacosUsados: 0,
-  });
-  
-  const [recentActivities, setRecentActivities] = useState([]);
-
-  // Funções carregadas com useCallback para evitar problemas de dependência
-  const loadUserData = useCallback(() => {
-    setFormData({
-      nome: user?.nome || '',
-      email: user?.email || '',
-      telefone: user?.telefone || '',
-      departamento: user?.departamento || '',
-      cargo: user?.cargo || '',
-      bio: user?.bio || '',
-    });
-  }, [user]);
 
   const loadUserStats = useCallback(async () => {
     try {
@@ -480,39 +429,6 @@ const ProfilePage = () => {
       });
     } catch (error) {
       console.error("Erro ao carregar estatísticas:", error);
-    }
-  }, []);
-
-  const loadRecentActivities = useCallback(async () => {
-    try {
-      setRecentActivities([
-        {
-          id: 1,
-          tipo: "reserva",
-          descricao: "Reservou Sala de Reunião A",
-          data: "Hoje, 10:30",
-        },
-        {
-          id: 2,
-          tipo: "reserva",
-          descricao: "Cancelou reserva no Auditório",
-          data: "Ontem, 15:45",
-        },
-        {
-          id: 3,
-          tipo: "atualizacao",
-          descricao: "Atualizou informações do perfil",
-          data: "2 dias atrás",
-        },
-        {
-          id: 4,
-          tipo: "reserva",
-          descricao: "Reservou Laboratório 2",
-          data: "3 dias atrás",
-        },
-      ]);
-    } catch (error) {
-      console.error("Erro ao carregar atividades:", error);
     }
   }, []);
 
@@ -614,7 +530,7 @@ const ProfilePage = () => {
     navigate("/login");
   };
 
-  // Navegação para outras páginas
+  // Navegação 
   const navigateToHome = () => {
     navigate("/");
   };
@@ -857,7 +773,7 @@ const ProfilePage = () => {
           </ProfileHeader>
 
           <ProfileGrid>
-            {/* Coluna Esquerda - Formulário e Estatísticas */}
+            {/* Coluna Esquerda*/}
             <div>
               <ProfileCard>
                 <CardHeader>
@@ -967,7 +883,7 @@ const ProfilePage = () => {
               </ProfileCard>
             </div>
 
-            {/* Coluna Direita - Segurança e Atividades */}
+            {/* Coluna Direita */}
             <div>
               {/* Segurança */}
               <ProfileCard>

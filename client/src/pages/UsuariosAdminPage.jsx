@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { 
   Users, 
@@ -13,12 +13,9 @@ import {
   Building,
   LogOut,
   ChevronDown,
-  BarChart,
-  Settings,
   RefreshCw,
   AlertCircle,
   Check,
-  X,
   Mail,
   Phone,
   Clock,
@@ -31,14 +28,12 @@ import useAuth from '../hooks/useAuth';
 import api from '../services/api';
 import { useNavigate } from "react-router-dom";
 
-// ========== STYLED COMPONENTS ==========
 const PageContainer = styled.div`
   min-height: 100vh;
   background: ${props => props.theme.colors.neutral[50]};
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 `;
 
-// ========== NAVBAR ==========
 const Navbar = styled.nav`
   background: white;
   border-bottom: 1px solid ${props => props.theme.colors.neutral[200]};
@@ -197,7 +192,7 @@ const DropdownHeader = styled.div`
   letter-spacing: 0.05em;
 `;
 
-// ========== ADMIN CONTENT ==========
+
 const AdminContent = styled.div`
   max-width: 1400px;
   margin: 0 auto;
@@ -805,7 +800,7 @@ const UsuariosAdminPage = () => {
 
   return (
     <PageContainer>
-      {/* ========== NAVBAR ========== */}
+      {/* NAVBAR */}
       <Navbar>
         <NavContent>
           <Logo onClick={navigateToHome}>
@@ -909,7 +904,7 @@ const UsuariosAdminPage = () => {
         </NavContent>
       </Navbar>
 
-      {/*ADMIN CONTENT*/} 
+      {/*AREA ADMIN*/} 
       <AdminContent>
         <HeaderSection>
           <TitleSection>

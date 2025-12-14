@@ -1,4 +1,3 @@
-import React from 'react';
 import styled from 'styled-components';
 import { Building, Mail, Phone, MapPin } from 'lucide-react';
 
@@ -30,19 +29,6 @@ const FooterSection = styled.div`
     color: ${props => props.theme.colors.neutral[300]};
     line-height: 1.6;
     margin-bottom: 0.75rem;
-  }
-`;
-
-const FooterLink = styled.a`
-  display: block;
-  color: ${props => props.theme.colors.neutral[300]};
-  text-decoration: none;
-  margin-bottom: 0.5rem;
-  transition: color 0.2s;
-  
-  &:hover {
-    color: ${props => props.theme.colors.primary[300]};
-    text-decoration: underline;
   }
 `;
 
@@ -115,15 +101,15 @@ const Footer = () => {
           <h3>Contato</h3>
           <ContactItem>
             <MapPin size={18} />
-            <span>Rua Exemplo, 123 - Centro, Cidade - Estado</span>
+            <span>Rua Exemplo, 123 - Centro, Aracaju - Sergipe</span>
           </ContactItem>
           <ContactItem>
             <Phone size={18} />
-            <span>(11) 99999-9999</span>
+            <span>(79) 99999-9999</span>
           </ContactItem>
           <ContactItem>
             <Mail size={18} />
-            <span>contato@spacemanager.com</span>
+            <span>tulioj.dev@gmail.com</span>
           </ContactItem>
         </FooterSection>
 
@@ -134,10 +120,8 @@ const Footer = () => {
           © {new Date().getFullYear()} SpaceManager. Todos os direitos reservados.
         </Copyright>
         <SocialLinks>
-          <a href="#" aria-label="Facebook">FB</a>
           <a href="#" aria-label="Instagram">IG</a>
           <a href="#" aria-label="LinkedIn">IN</a>
-          <a href="#" aria-label="Twitter">TW</a>
         </SocialLinks>
       </FooterBottom>
     </FooterContainer>

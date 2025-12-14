@@ -584,7 +584,6 @@ const ReservationStatus = styled.div`
   }
 `;
 
-// ========== COMPONENTE PRINCIPAL ==========
 const DashboardAdminPage = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -601,7 +600,6 @@ const DashboardAdminPage = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [recentReservas, setRecentReservas] = useState([]);
 
-  // Fecha menu mobile ao redimensionar
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 1024) setMobileMenuOpen(false);

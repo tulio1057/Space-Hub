@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
-import ThemeSwitch from "../components/ui/ThemeSwitch";
+import { useState, useEffect, useMemo } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
@@ -22,8 +21,6 @@ import {
   Settings,
   LogOut,
   ChevronDown,
-  Home,
-  BarChart,
   Shield,
   Menu,
 } from "lucide-react";
@@ -32,14 +29,12 @@ import { useNavigate } from "react-router-dom";
 const localizer = momentLocalizer(moment);
 moment.locale("pt-br");
 
-// ========== STYLED COMPONENTS ==========
 const PageContainer = styled.div`
   min-height: 100vh;
   background: #f8fafc;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 `;
 
-// ========== NAVBAR RESPONSIVA ==========
 const Navbar = styled.nav`
   background: white;
   border-bottom: 1px solid #e2e8f0;
@@ -267,7 +262,6 @@ const DropdownHeader = styled.div`
   }
 `;
 
-// ========== HEADER ==========
 const Header = styled.header`
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 3rem 1rem;
@@ -357,7 +351,6 @@ const StatLabel = styled.div`
   margin-top: 0.25rem;
 `;
 
-// ========== MAIN CONTENT ==========
 const MainContent = styled.main`
   max-width: 1400px;
   margin: -2rem auto 4rem;
@@ -379,7 +372,6 @@ const ContentGrid = styled.div`
   }
 `;
 
-// ========== CALENDÁRIO ==========
 const CalendarContainer = styled.div`
   background: white;
   border-radius: 20px;
@@ -400,7 +392,6 @@ const CalendarContainer = styled.div`
   }
 `;
 
-// ========== SIDEBAR ==========
 const Sidebar = styled.div`
   display: flex;
   flex-direction: column;
@@ -530,7 +521,6 @@ const ReserveButton = styled.button`
   }
 `;
 
-// ========== MODAL ==========
 const ModalOverlay = styled.div`
   position: fixed;
   inset: 0;
@@ -687,7 +677,6 @@ const Alert = styled.div`
   }
 `;
 
-// ========== COMPONENTE PRINCIPAL ==========
 const AgendaPage = () => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
@@ -895,7 +884,6 @@ const AgendaPage = () => {
 
   const getUserInitial = () => (user?.nome ? user.nome.charAt(0).toUpperCase() : "U");
 
-  // ========== CUSTOM TOOLBAR ESTILIZADA ==========
   const CustomToolbar = (toolbar) => {
     const goToBack = () => toolbar.onNavigate("PREV");
     const goToNext = () => toolbar.onNavigate("NEXT");

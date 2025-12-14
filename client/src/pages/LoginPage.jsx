@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import useAuth from '../hooks/useAuth';
@@ -89,11 +89,10 @@ const LoginPage = () => {
     try {
       const user = await login(email, senha);
       
-      // CORREÇÃO: Redireciona corretamente
       if (user.role === 'admin') {
-        navigate('/admin/espacos');
+        navigate('/admin/dashboards');
       } else {
-        navigate('/agenda'); // ✅ Mudou de '/' para '/agenda'
+        navigate('/');
       }
     } catch (err) {
       setError(err.message || 'Erro ao fazer login. Verifique suas credenciais.');

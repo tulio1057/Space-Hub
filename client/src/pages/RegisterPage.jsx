@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import api from '../services/api';
 import { Button } from '../components/ui/Button';
-import { Input, Label, FormGroup, ErrorMessage } from '../components/ui/Input';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/Card';
+import { Input, Label, FormGroup} from '../components/ui/Input';
+import { Card, CardContent, CardHeader} from '../components/ui/Card';
 import { UserPlus, User, Mail, Lock, CheckCircle, AlertCircle } from 'lucide-react';
 
 const RegisterContainer = styled.div`
