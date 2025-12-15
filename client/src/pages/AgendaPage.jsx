@@ -847,9 +847,11 @@ const AgendaPage = () => {
   const filteredReservas = useMemo(() => {
     if (!Array.isArray(reservas)) return [];
     
-    // Lógica de correção do filtro:
-    const allAvailableTypes = new Set(espacos.map(e => e.tipo)).size;
-    const shouldFilterByType = selectedTipos.length > 0 && selectedTipos.length < allAvailableTypes;
+    // Se nenhum tipo de espaço estiver selecionado, não aplicamos o filtro de tipo.
+    // Se todos os tipos disponíveis estiverem selecionados, também não aplicamos o filtro de tipo,
+    // pois o objetivo é mostrar todos.
+    const allTypesSelected = espacos.length > 0 && selectedTipos.length === new Set(espacos.map(e => e.tipo)).size;
+    const shouldFilterByType = selectedTipos.length > 0 && !allTypesSelected;
 
     return reservas.filter((reserva) => {
       // Filtro por espaço específico
@@ -899,17 +901,13 @@ const AgendaPage = () => {
 
   const eventStyleGetter = (event) => {
     let backgroundColor = "#667eea"; // Cor padrão
-    
-    // Lógica de correção das cores: torna a comparação case-insensitive e remove espaços
-    const tipo = event.espaco?.tipo?.trim().toLowerCase();
-
-    if (tipo === "sala de reunião") {
+    if (event.espaco?.tipo === "Sala de Reunião") {
       backgroundColor = "#38bdf8"; // Azul claro
-    } else if (tipo === "auditório") {
+    } else if (event.espaco?.tipo === "Auditório") {
       backgroundColor = "#f472b6"; // Rosa
-    } else if (tipo === "laboratório") {
+    } else if (event.espaco?.tipo === "Laboratório") {
       backgroundColor = "#f59e0b"; // Amarelo
-    } else if (tipo === "sala de aula") {
+    } else if (event.espaco?.tipo === "Sala de Aula") {
       backgroundColor = "#10b981"; // Verde
     }
 
