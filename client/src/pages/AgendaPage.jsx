@@ -530,7 +530,7 @@ const SearchInput = styled.input`
   font-size: 0.875rem;
   color: #334155;
   background: #f8fafc
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E" )
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E")
     no-repeat 12px center;
   transition: all 0.2s;
 
@@ -552,7 +552,7 @@ const Select = styled.select`
   background: white;
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E" );
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 12px;
@@ -964,12 +964,8 @@ const AgendaPage = () => {
         return;
       }
 
-      // Lógica de correção do erro 400:
-      // Criamos um novo objeto de payload com apenas os campos necessários,
-      // garantindo que os tipos de dados estejam corretos (datas como ISO string e participantes como número).
       const payload = {
-        espacoId: formData.espacoId,
-        proposito: formData.proposito,
+        ...formData,
         participantes: parseInt(formData.participantes, 10),
         inicio: moment(formData.inicio).toISOString(),
         fim: moment(formData.fim).toISOString(),
@@ -981,9 +977,7 @@ const AgendaPage = () => {
       reloadReservas();
     } catch (error) {
       console.error("Erro ao criar reserva:", error);
-      // Tentativa de extrair uma mensagem de erro mais legível do servidor
-      const serverMessage = error.response?.data?.mensagem || error.response?.data?.error || "Erro desconhecido.";
-      setModalError(`Erro ao criar reserva: ${serverMessage}`);
+      setModalError(error.response?.data?.mensagem || "Erro ao criar reserva. Verifique os dados.");
     } finally {
       setSubmitting(false);
     }
@@ -1273,7 +1267,7 @@ const AgendaPage = () => {
               </ControlHeader>
               <SearchInput
                 type="text"
-                placeholder="Buscar por propósito, nome do espaço..."
+                placeholder="Buscar por propósito, espaço..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
