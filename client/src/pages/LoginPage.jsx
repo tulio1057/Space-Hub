@@ -90,7 +90,7 @@ const LoginPage = () => {
       const user = await login(email, senha);
       
       if (user.role === 'admin') {
-        navigate('/admin/dashboards');
+        navigate('/admin/dashboard');
       } else {
         navigate('/');
       }

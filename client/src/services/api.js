@@ -1,20 +1,18 @@
-import axios from "axios";
-
-// Utiliza a variável de ambiente configurada no .env
-const API_URL = import.meta.env.VITE_API_URL;
+import axios from 'axios';
 
 const api = axios.create({
-  baseURL: API_URL,
+  baseURL: import.meta.env.VITE_API_URL || 'https://sistema-gerenciamento-espacos-production.up.railway.app',
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+  }
 });
 
+// Interceptor para adicionar token 
 api.interceptors.request.use(
   (config) => {
-    // Obter o token do localStorage
-    const user = JSON.parse(localStorage.getItem("usuario"));
-    const token = user ? user.token : null;
-
+    const token = localStorage.getItem('token');
     if (token) {
-      // Define o cabeçalho de Autorização para rotas protegidas
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;

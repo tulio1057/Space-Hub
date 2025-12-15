@@ -11,7 +11,19 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+// CORS configurado corretamente
+app.use(cors({
+  origin: [
+    'https://sistema-gerenciamento-espacos-git-main-tulio1057s-projects.vercel.app',
+    'http://localhost:3000',
+    'http://localhost:5173', // caso use Vite
+    'https://*.vercel.app' 
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 app.use(express.json());
 
 const espacoRoutes = require("./routes/espacoRoutes");
@@ -25,12 +37,23 @@ app.get("/", (req, res) => {
   });
 });
 
+// Rotas da API
 app.use("/api/usuarios", usuarioRoutes);
 app.use("/api/espacos", espacoRoutes);
 app.use("/api/reservas", reservaRoutes);
+
+// Middleware de erro global (adicione isso)
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ 
+    mensagem: "Erro interno do servidor",
+    erro: process.env.NODE_ENV === 'development' ? err.message : undefined
+  });
+});
 
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
+  console.log(`Ambiente: ${process.env.NODE_ENV || 'development'}`);
 });
