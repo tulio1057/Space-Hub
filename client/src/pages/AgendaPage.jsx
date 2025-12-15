@@ -62,11 +62,9 @@ const Logo = styled.div`
   font-size: 1.25rem;
   color: #1e293b;
   cursor: pointer;
-
   svg {
     color: #667eea;
   }
-
   &:hover {
     opacity: 0.8;
   }
@@ -79,7 +77,6 @@ const MobileMenuButton = styled.button`
   color: #475569;
   cursor: pointer;
   padding: 0.5rem;
-
   @media (max-width: 1024px) {
     display: flex;
     align-items: center;
@@ -91,7 +88,6 @@ const NavLinks = styled.div`
   display: flex;
   align-items: center;
   gap: 1.5rem;
-
   @media (max-width: 1024px) {
     position: fixed;
     top: 70px;
@@ -123,17 +119,14 @@ const NavButton = styled.button`
   transition: all 0.2s;
   font-size: 0.975rem;
   white-space: nowrap;
-
   &:hover {
     background: #f1f5f9;
     color: #334155;
   }
-
   &.active {
     background: #e0e7ff;
     color: #4f46e5;
   }
-
   @media (max-width: 1024px) {
     width: 100%;
     justify-content: flex-start;
@@ -144,7 +137,6 @@ const NavButton = styled.button`
 
 const UserMenu = styled.div`
   position: relative;
-
   @media (max-width: 1024px) {
     width: 100%;
     margin-top: 1rem;
@@ -165,11 +157,9 @@ const UserButton = styled.button`
   transition: background 0.2s;
   width: 100%;
   justify-content: flex-start;
-
   &:hover {
     background: #f1f5f9;
   }
-
   @media (max-width: 1024px) {
     padding: 1rem;
   }
@@ -201,7 +191,6 @@ const Dropdown = styled.div`
   border: 1px solid #e2e8f0;
   display: ${({ $open }) => ($open ? "block" : "none")};
   z-index: 1000;
-
   @media (max-width: 1024px) {
     position: static;
     width: 100%;
@@ -225,23 +214,19 @@ const DropdownItem = styled.button`
   gap: 0.75rem;
   transition: background 0.2s;
   font-size: 0.875rem;
-
   &:hover {
     background: #f8fafc;
     color: #1e293b;
   }
-
   &.danger {
     color: #dc2626;
     border-top: 1px solid #e2e8f0;
     margin-top: 0.5rem;
     padding-top: 1rem;
-
     &:hover {
       background: #fef2f2;
     }
   }
-
   @media (max-width: 1024px) {
     padding: 1rem;
   }
@@ -256,7 +241,6 @@ const DropdownHeader = styled.div`
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-
   @media (max-width: 1024px) {
     display: none;
   }
@@ -266,7 +250,6 @@ const Header = styled.header`
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 3rem 1rem;
   color: white;
-
   @media (max-width: 768px) {
     padding: 2rem 1rem;
   }
@@ -284,7 +267,6 @@ const Title = styled.h1`
   background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-
   @media (max-width: 768px) {
     font-size: 2rem;
   }
@@ -294,7 +276,6 @@ const Subtitle = styled.p`
   font-size: 1.125rem;
   opacity: 0.9;
   margin: 0 0 2rem 0;
-
   @media (max-width: 768px) {
     font-size: 1rem;
   }
@@ -304,7 +285,6 @@ const StatsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
-
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
   }
@@ -329,7 +309,6 @@ const StatIcon = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-
   svg {
     width: 24px;
     height: 24px;
@@ -355,7 +334,6 @@ const MainContent = styled.main`
   max-width: 1400px;
   margin: -2rem auto 4rem;
   padding: 0 1rem;
-
   @media (max-width: 768px) {
     margin: -1.5rem auto 3rem;
   }
@@ -365,7 +343,6 @@ const ContentGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr 350px;
   gap: 2rem;
-
   @media (max-width: 1024px) {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -378,14 +355,11 @@ const CalendarContainer = styled.div`
   padding: 1.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   border: 1px solid #e2e8f0;
-
   .rbc-calendar {
     min-height: 600px;
   }
-
   @media (max-width: 768px) {
     padding: 1rem;
-
     .rbc-calendar {
       min-height: 500px;
     }
@@ -403,66 +377,53 @@ const GlobalCalendarStyles = styled.div`
     cursor: pointer !important;
     transition: all 0.2s ease !important;
   }
-
   .rbc-event-label {
     display: none !important;
   }
-
   .rbc-event-content {
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
     color: white !important;
   }
-
   .rbc-selected {
     opacity: 0.9 !important;
   }
-
   .rbc-selected .rbc-event-content {
     color: white !important;
   }
-
   .rbc-today {
     background-color: #eff6ff !important;
   }
-
   .rbc-header {
     padding: 10px 4px;
     font-weight: 600;
     color: #1e293b;
     border-bottom: 2px solid #e2e8f0;
   }
-
   .rbc-month-view {
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     overflow: hidden;
   }
-
   .rbc-off-range {
     color: #cbd5e1;
   }
-
   .rbc-off-range-bg {
     background: #f8fafc;
   }
-
   .rbc-day-bg {
     border-left: 1px solid #e2e8f0;
   }
-
   .rbc-month-row {
     border-top: 1px solid #e2e8f0;
     overflow: visible;
   }
-
   .rbc-event:hover {
     opacity: 0.85;
     transform: translateY(-1px);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
   }
-
   .rbc-show-more {
     background: #f1f5f9;
     color: #667eea;
@@ -472,7 +433,6 @@ const GlobalCalendarStyles = styled.div`
     margin: 2px;
     font-size: 0.75rem;
   }
-
   .rbc-show-more:hover {
     background: #e0e7ff;
     color: #4f46e5;
@@ -483,7 +443,6 @@ const Sidebar = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-
   @media (max-width: 1024px) {
     order: -1;
   }
@@ -525,7 +484,6 @@ const SearchInput = styled.input`
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E")
     no-repeat 12px center;
   transition: all 0.2s;
-
   &:focus {
     outline: none;
     border-color: #667eea;
@@ -548,7 +506,6 @@ const Select = styled.select`
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 12px;
-
   &:focus {
     outline: none;
     border-color: #667eea;
@@ -573,7 +530,6 @@ const FilterTag = styled.button`
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
-
   &:hover {
     background: ${({ $active }) => ($active ? "#c7d2fe" : "#e2e8f0")};
   }
@@ -595,12 +551,10 @@ const ReserveButton = styled.button`
   gap: 0.75rem;
   transition: all 0.2s;
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
   }
-
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -629,7 +583,6 @@ const ModalContainer = styled.div`
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-
   @media (max-width: 640px) {
     padding: 1.5rem;
   }
@@ -660,7 +613,6 @@ const ModalClose = styled.button`
   justify-content: center;
   cursor: pointer;
   transition: background 0.2s;
-
   &:hover {
     background: #e2e8f0;
   }
@@ -690,7 +642,6 @@ const FormInput = styled.input`
   color: #1e293b;
   background: #f8fafc;
   transition: all 0.2s;
-
   &:focus {
     outline: none;
     border-color: #667eea;
@@ -710,7 +661,6 @@ const FormTextarea = styled.textarea`
   resize: vertical;
   background: #f8fafc;
   font-family: inherit;
-
   &:focus {
     outline: none;
     border-color: #667eea;
@@ -730,12 +680,10 @@ const FormButton = styled.button`
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
-
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
   }
-
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -750,13 +698,11 @@ const Alert = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-
   &.error {
     background: #fef2f2;
     border: 1px solid #fecaca;
     color: #dc2626;
   }
-
   &.success {
     background: #f0fdf4;
     border: 1px solid #bbf7d0;
@@ -808,56 +754,29 @@ const AgendaPage = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
+        console.log("🔄 Iniciando carregamento de dados...");
+        
         const [espacosRes, reservasRes] = await Promise.all([
           api.get("/api/espacos"),
           api.get("/api/reservas"),
         ]);
 
-        // DEBUG: Verificar estrutura dos dados
-        console.log("DEBUG - API Response - Espaços:", espacosRes.data);
-        console.log("DEBUG - API Response - Reservas:", reservasRes.data);
+        console.log("✅ Resposta da API (Espaços):", espacosRes.data);
+        console.log("✅ Resposta da API (Reservas):", reservasRes.data);
 
-        // Tentar diferentes estruturas da API
-        let espacosData = espacosRes.data;
-        let reservasData = reservasRes.data;
+        const espacosData = espacosRes.data?.dados || [];
+        const reservasData = reservasRes.data?.dados || [];
 
-        // Verificar se os dados estão em .data.dados
-        if (espacosRes.data && Array.isArray(espacosRes.data.dados)) {
-          espacosData = espacosRes.data.dados;
-          console.log("DEBUG - Usando estrutura: espacosRes.data.dados");
-        } 
-        // Verificar se os dados estão em .data.data
-        else if (espacosRes.data && Array.isArray(espacosRes.data.data)) {
-          espacosData = espacosRes.data.data;
-          console.log("DEBUG - Usando estrutura: espacosRes.data.data");
-        }
-        // Verificar se é um objeto com propriedade específica
-        else if (espacosRes.data && espacosRes.data.espacos && Array.isArray(espacosRes.data.espacos)) {
-          espacosData = espacosRes.data.espacos;
-          console.log("DEBUG - Usando estrutura: espacosRes.data.espacos");
-        }
-
-        if (reservasRes.data && Array.isArray(reservasRes.data.dados)) {
-          reservasData = reservasRes.data.dados;
-          console.log("DEBUG - Usando estrutura: reservasRes.data.dados");
-        } 
-        else if (reservasRes.data && Array.isArray(reservasRes.data.data)) {
-          reservasData = reservasRes.data.data;
-          console.log("DEBUG - Usando estrutura: reservasRes.data.data");
-        }
-        else if (reservasRes.data && reservasRes.data.reservas && Array.isArray(reservasRes.data.reservas)) {
-          reservasData = reservasRes.data.reservas;
-          console.log("DEBUG - Usando estrutura: reservasRes.data.reservas");
-        }
-
-        console.log("DEBUG - Espaços carregados:", espacosData);
-        console.log("DEBUG - Reservas carregadas:", reservasData);
+        console.log("📊 Espaços extraídos:", espacosData);
+        console.log("📊 Reservas extraídas:", reservasData);
 
         setEspacos(Array.isArray(espacosData) ? espacosData : []);
         setReservas(Array.isArray(reservasData) ? reservasData : []);
         
+        console.log("🎉 Dados carregados com sucesso!");
+        
       } catch (error) {
-        console.error("Erro ao carregar dados:", error);
+        console.error("❌ Erro ao carregar dados:", error);
         setEspacos([]);
         setReservas([]);
       } finally {
@@ -868,116 +787,55 @@ const AgendaPage = () => {
     if (isAuthenticated) fetchData();
   }, [isAuthenticated]);
 
-  useEffect(() => {
-    console.log("DEBUG - Dados atualizados:", {
-      totalEspacos: espacos.length,
-      totalReservas: reservas.length,
-      espacosSample: espacos.slice(0, 2),
-      reservasSample: reservas.slice(0, 2)
-    });
-  }, [espacos, reservas]);
-
   const reloadReservas = async () => {
     try {
       const res = await api.get("/api/reservas");
-      
-      let reservasData = res.data;
-      if (res.data && Array.isArray(res.data.dados)) {
-        reservasData = res.data.dados;
-      } 
-      else if (res.data && Array.isArray(res.data.data)) {
-        reservasData = res.data.data;
-      }
-      else if (res.data && res.data.reservas && Array.isArray(res.data.reservas)) {
-        reservasData = res.data.reservas;
-      }
-      
+      const reservasData = res.data?.dados || [];
+      console.log("🔄 Reservas recarregadas:", reservasData);
       setReservas(Array.isArray(reservasData) ? reservasData : []);
     } catch (error) {
-      console.error("Erro ao recarregar reservas:", error);
+      console.error("❌ Erro ao recarregar reservas:", error);
     }
   };
 
   const filteredReservas = useMemo(() => {
-    if (!Array.isArray(reservas)) {
-      console.log("DEBUG - Reservas não é array:", reservas);
+    if (!Array.isArray(reservas) || reservas.length === 0) {
+      console.log("📝 Nenhuma reserva para filtrar");
       return [];
     }
     
-    console.log("DEBUG - Aplicando filtros:", {
+    console.log("🔍 Aplicando filtros:", {
       totalReservas: reservas.length,
       selectedEspaco,
       selectedTipos,
-      searchTerm,
-      tiposDisponiveis: [...new Set(espacos.map(e => e.tipo))]
+      searchTerm
     });
     
     const filtered = reservas.filter((reserva) => {
-      if (!reserva) return false;
-      
-      // Debug: Verificar estrutura de cada reserva
-      console.log("DEBUG - Reserva sendo filtrada:", {
-        id: reserva._id,
-        espacoId: reserva.espacoId,
-        proposito: reserva.proposito
-      });
-
-      // Filtro por espaço específico
-      if (selectedEspaco !== "all") {
-        // Verificar se os IDs são consistentes
-        const reservaEspacoId = reserva.espacoId?.toString();
-        const selectedEspacoId = selectedEspaco.toString();
-        
-        console.log("DEBUG - Comparando IDs:", {
-          reservaEspacoId,
-          selectedEspacoId,
-          igual: reservaEspacoId === selectedEspacoId
-        });
-        
-        if (reservaEspacoId !== selectedEspacoId) {
-          return false;
-        }
+      if (!reserva || !reserva.espacoId) {
+        return false;
       }
       
-      // Encontrar espaço correspondente
-      const espaco = espacos.find((e) => {
-        const espacoId = e._id?.toString();
-        const reservaEspacoId = reserva.espacoId?.toString();
-        return espacoId === reservaEspacoId;
-      });
+      const espacoIdValue = reserva.espacoId._id;
       
-      console.log("DEBUG - Espaço encontrado para reserva:", {
-        reservaId: reserva._id,
-        espacoId: reserva.espacoId,
-        espacoEncontrado: espaco
-      });
+      if (selectedEspaco !== "all" && espacoIdValue !== selectedEspaco) {
+        return false;
+      }
       
-      // Filtro por tipo de espaço (só aplica se encontrou o espaço)
       if (selectedTipos.length > 0) {
-        if (!espaco || !espaco.tipo || !selectedTipos.includes(espaco.tipo)) {
-          console.log("DEBUG - Reserva filtrada por tipo:", {
-            reservaId: reserva._id,
-            tipoEspaco: espaco?.tipo,
-            tiposSelecionados: selectedTipos
-          });
+        const espacoTipo = reserva.espacoId.tipo;
+        if (!espacoTipo || !selectedTipos.includes(espacoTipo)) {
           return false;
         }
       }
       
-      // Filtro por busca textual
       if (searchTerm.trim() !== "") {
         const searchLower = searchTerm.toLowerCase();
         const matchProposito = reserva.proposito?.toLowerCase().includes(searchLower);
-        const matchEspaco = espaco?.nome?.toLowerCase().includes(searchLower);
+        const matchEspaco = reserva.espacoId?.nome?.toLowerCase().includes(searchLower);
+        const matchUsuario = reserva.usuarioId?.nome?.toLowerCase().includes(searchLower);
         
-        console.log("DEBUG - Busca textual:", {
-          searchTerm,
-          matchProposito,
-          matchEspaco,
-          espacoNome: espaco?.nome
-        });
-        
-        if (!matchProposito && !matchEspaco) {
+        if (!matchProposito && !matchEspaco && !matchUsuario) {
           return false;
         }
       }
@@ -985,41 +843,28 @@ const AgendaPage = () => {
       return true;
     });
     
-    console.log("DEBUG - Resultado do filtro:", {
+    console.log("✅ Filtro aplicado:", {
       totalAntes: reservas.length,
-      totalDepois: filtered.length,
-      filtradas: filtered
+      totalDepois: filtered.length
     });
     
     return filtered;
-  }, [reservas, selectedEspaco, espacos, selectedTipos, searchTerm]);
-
-  useEffect(() => {
-    console.log("DEBUG - Filtros ativos:", {
-      selectedEspaco,
-      selectedTipos,
-      searchTerm,
-      filteredCount: filteredReservas.length,
-      totalCount: reservas.length
-    });
-  }, [selectedEspaco, selectedTipos, searchTerm, filteredReservas, reservas]);
+  }, [reservas, selectedEspaco, selectedTipos, searchTerm]);
 
   const events = useMemo(() => {
     return filteredReservas.map((reserva) => {
-      const espaco = espacos.find((e) => e._id === reserva.espacoId);
       return {
         id: reserva._id,
-        title: `${espaco?.nome || "Espaço"}: ${reserva.proposito || ""}`,
+        title: `${reserva.espacoId?.nome || "Espaço"}: ${reserva.proposito || ""}`,
         start: new Date(reserva.inicio),
         end: new Date(reserva.fim),
         resource: reserva,
-        espaco,
       };
     });
-  }, [filteredReservas, espacos]);
+  }, [filteredReservas]);
 
   const eventStyleGetter = (event) => {
-    const tipo = event.espaco?.tipo || "default";
+    const tipo = event.resource?.espacoId?.tipo || "default";
     const colors = {
       sala_reuniao: "#667eea",
       auditorio: "#764ba2",
@@ -1047,7 +892,9 @@ const AgendaPage = () => {
   };
 
   const tiposUnicos = useMemo(() => {
-    return [...new Set(espacos.map((e) => e.tipo))];
+    const tipos = [...new Set(espacos.map((e) => e.tipo))];
+    console.log("🎨 Tipos únicos encontrados:", tipos);
+    return tipos;
   }, [espacos]);
 
   const toggleTipoFilter = (tipo) => {
@@ -1076,7 +923,7 @@ const AgendaPage = () => {
       return false;
     }
     const conflito = reservas.some((r) => {
-      if (r.espacoId !== formData.espacoId) return false;
+      if (r.espacoId._id !== formData.espacoId) return false;
       const rInicio = new Date(r.inicio);
       const rFim = new Date(r.fim);
       return inicio < rFim && fim > rInicio;
@@ -1092,6 +939,7 @@ const AgendaPage = () => {
     e.preventDefault();
     setModalError("");
     setModalSuccess("");
+    
     if (!validateReservation()) return;
 
     setSubmitting(true);
@@ -1104,7 +952,9 @@ const AgendaPage = () => {
         proposito: formData.proposito,
         participantes: formData.participantes,
       });
+      
       setModalSuccess("Reserva realizada com sucesso!");
+      
       setTimeout(() => {
         setShowModal(false);
         reloadReservas();
@@ -1116,7 +966,9 @@ const AgendaPage = () => {
           participantes: "",
         });
       }, 1500);
+      
     } catch (error) {
+      console.error("❌ Erro ao fazer reserva:", error);
       setModalError(error.response?.data?.message || "Erro ao fazer reserva");
     } finally {
       setSubmitting(false);
@@ -1382,12 +1234,17 @@ const AgendaPage = () => {
                     showMore: (total) => `+${total} mais`,
                   }}
                   onSelectEvent={(event) => {
+                    const reserva = event.resource;
                     alert(
-                      `Reserva Detalhada\n\n` +
-                      `Espaço: ${event.espaco?.nome || "Desconhecido"}\n` +
-                      `Propósito: ${event.resource?.proposito || "Não informado"}\n` +
-                      `Início: ${moment(event.start).format("DD/MM/YYYY HH:mm")}\n` +
-                      `Fim: ${moment(event.end).format("DD/MM/YYYY HH:mm")}`
+                      `📋 **Reserva Detalhada**\n\n` +
+                      `🏢 **Espaço:** ${reserva.espacoId?.nome || "Desconhecido"}\n` +
+                      `📝 **Propósito:** ${reserva.proposito || "Não informado"}\n` +
+                      `👤 **Reservado por:** ${reserva.usuarioId?.nome || "Usuário"} (${reserva.usuarioId?.email || "Sem email"})\n` +
+                      `⏰ **Início:** ${moment(reserva.inicio).format("DD/MM/YYYY HH:mm")}\n` +
+                      `⏰ **Fim:** ${moment(reserva.fim).format("DD/MM/YYYY HH:mm")}\n` +
+                      `📍 **Localização:** ${reserva.espacoId?.localizacao || "Não informada"}\n` +
+                      `👥 **Capacidade:** ${reserva.espacoId?.capacidade || "N/A"} pessoas\n` +
+                      `🎯 **Status:** ${reserva.status || "confirmada"}`
                     );
                   }}
                 />
@@ -1412,7 +1269,7 @@ const AgendaPage = () => {
               </ControlHeader>
               <SearchInput
                 type="text"
-                placeholder="Buscar por propósito, espaço..."
+                placeholder="Buscar por propósito, espaço ou usuário..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -1421,6 +1278,19 @@ const AgendaPage = () => {
             <ControlCard>
               <ControlHeader>
                 <ControlTitle><Filter size={16} /> Filtros</ControlTitle>
+                {selectedTipos.length > 0 && (
+                  <span style={{
+                    fontSize: '0.75rem',
+                    background: '#dc2626',
+                    color: 'white',
+                    padding: '2px 8px',
+                    borderRadius: '12px',
+                    fontWeight: '600',
+                    cursor: 'pointer'
+                  }} onClick={() => setSelectedTipos([])}>
+                    Limpar ({selectedTipos.length})
+                  </span>
+                )}
               </ControlHeader>
               <div style={{ marginBottom: "1rem" }}>
                 <div style={{ fontSize: "0.75rem", fontWeight: "600", color: "#64748b", marginBottom: "0.5rem" }}>
@@ -1430,7 +1300,7 @@ const AgendaPage = () => {
                   <option value="all">Todos os Espaços</option>
                   {espacos.map((espaco) => (
                     <option key={espaco._id} value={espaco._id}>
-                      {espaco.nome}
+                      {espaco.nome} ({espaco.tipo})
                     </option>
                   ))}
                 </Select>
@@ -1463,11 +1333,6 @@ const AgendaPage = () => {
                       </FilterTag>
                     );
                   })}
-                  {selectedTipos.length > 0 && (
-                    <FilterTag onClick={() => setSelectedTipos([])} style={{ background: "#dc2626", color: "white" }}>
-                      Limpar
-                    </FilterTag>
-                  )}
                 </FilterTags>
               </div>
             </ControlCard>
@@ -1487,9 +1352,13 @@ const AgendaPage = () => {
                   <div style={{ width: "8px", height: "8px", background: "#667eea", borderRadius: "50%" }}></div>
                   {filteredReservas.length} reservas filtradas
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
                   <div style={{ width: "8px", height: "8px", background: "#f59e0b", borderRadius: "50%" }}></div>
                   {espacos.length} espaços disponíveis
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <div style={{ width: "8px", height: "8px", background: "#8b5cf6", borderRadius: "50%" }}></div>
+                  {selectedTipos.length} tipos selecionados
                 </div>
               </div>
             </ControlCard>

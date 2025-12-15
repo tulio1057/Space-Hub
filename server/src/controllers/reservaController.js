@@ -1,9 +1,6 @@
 const Reserva = require("../models/Reserva");
 const Espaco = require("../models/Espaco");
 
-// ========================================
-// LISTAR TODAS AS RESERVAS (GET)
-// ========================================
 exports.listarReservas = async (req, res) => {
   try {
     const reservas = await Reserva.find()
@@ -26,9 +23,6 @@ exports.listarReservas = async (req, res) => {
   }
 };
 
-// ========================================
-// CRIAR NOVA RESERVA (POST)
-// ========================================
 exports.criarReserva = async (req, res) => {
   const { espacoId, usuarioId, inicio, fim, proposito } = req.body;
 
@@ -120,9 +114,6 @@ exports.criarReserva = async (req, res) => {
   }
 };
 
-// ========================================
-// BUSCAR RESERVA POR ID (GET)
-// ========================================
 exports.buscarReservaPorId = async (req, res) => {
   try {
     const reserva = await Reserva.findById(req.params.id)
@@ -150,9 +141,6 @@ exports.buscarReservaPorId = async (req, res) => {
   }
 };
 
-// ========================================
-// ATUALIZAR RESERVA (PUT)
-// ========================================
 exports.atualizarReserva = async (req, res) => {
   const { inicio, fim, proposito, status } = req.body;
 
@@ -224,9 +212,6 @@ exports.atualizarReserva = async (req, res) => {
   }
 };
 
-// ========================================
-// DELETAR RESERVA (DELETE)
-// ========================================
 exports.deletarReserva = async (req, res) => {
   try {
     const reserva = await Reserva.findByIdAndDelete(req.params.id);
@@ -252,9 +237,6 @@ exports.deletarReserva = async (req, res) => {
   }
 };
 
-// ========================================
-// BUSCAR RESERVAS POR USUÁRIO
-// ========================================
 exports.buscarReservasPorUsuario = async (req, res) => {
   try {
     const reservas = await Reserva.find({ usuarioId: req.params.usuarioId })
@@ -276,9 +258,6 @@ exports.buscarReservasPorUsuario = async (req, res) => {
   }
 };
 
-// ========================================
-// BUSCAR RESERVAS POR ESPAÇO
-// ========================================
 exports.buscarReservasPorEspaco = async (req, res) => {
   try {
     const reservas = await Reserva.find({ espacoId: req.params.espacoId })
