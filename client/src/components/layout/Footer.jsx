@@ -120,8 +120,19 @@ const Footer = () => {
           © {new Date().getFullYear()} SpaceManager. Todos os direitos reservados.
         </Copyright>
         <SocialLinks>
-          <a href="https://www.instagram.com/tulio_jferreira/" aria-label="Instagram">IG</a>
-          <a href="https://www.linkedin.com/in/t%C3%BAlio-jos%C3%A9-7423a7295/" aria-label="LinkedIn">IN</a>
+        <a 
+          href="https://www.instagram.com/tulio_jferreira/" 
+          aria-label="Instagram" 
+          target="_blank" 
+          rel="noopener noreferrer"
+        >IG</a>
+  
+        <a 
+          href="https://www.linkedin.com/in/t%C3%BAlio-jos%C3%A9-7423a7295/" 
+          aria-label="LinkedIn" 
+          target="_blank" 
+          rel="noopener noreferrer"
+        >IN</a> 
         </SocialLinks>
       </FooterBottom>
     </FooterContainer>
