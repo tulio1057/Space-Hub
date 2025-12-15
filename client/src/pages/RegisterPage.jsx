@@ -163,7 +163,7 @@ const RegisterPage = () => {
     setLoading(true);
 
     try {
-      const response = await api.post('/usuarios/register', {
+      const response = await api.post('/api/usuarios/register', {
         nome: formData.nome,
         email: formData.email,
         senha: formData.senha
@@ -176,7 +176,7 @@ const RegisterPage = () => {
         }, 2000);
       }
     } catch (error) {
-      setError(error.response?.data?.message || 'Erro ao cadastrar. Tente novamente.');
+      setError(error.response?.data?.erro || error.response?.data?.message || 'Erro ao cadastrar. Tente novamente.');
     } finally {
       setLoading(false);
     }
