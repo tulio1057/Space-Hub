@@ -86,7 +86,7 @@ const Footer = () => {
     <FooterContainer>
       <FooterContent>
         <FooterSection>
-          <h3>SpaceManager</h3>
+          <h3>SpaceHub</h3>
           <p>
             Sistema de gerenciamento de espaços profissionais.
             Gerencie reservas, espaços e usuários de forma eficiente e intuitiva.
@@ -117,7 +117,7 @@ const Footer = () => {
 
       <FooterBottom>
         <Copyright>
-          © {new Date().getFullYear()} SpaceManager. Todos os direitos reservados.
+          © {new Date().getFullYear()} SpaceHub. Todos os direitos reservados.
         </Copyright>
         <SocialLinks>
         <a 
