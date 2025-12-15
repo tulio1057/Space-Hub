@@ -188,7 +188,7 @@ const RegisterPage = () => {
         <CardHeader>
           <Logo>
             <h1>Criar Conta</h1>
-            <p>Junte-se ao SpaceManager gratuitamente</p>
+            <p>Junte-se ao SpaceHub gratuitamente</p>
           </Logo>
         </CardHeader>
 

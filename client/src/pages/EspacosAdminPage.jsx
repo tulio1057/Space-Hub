@@ -26,14 +26,12 @@ import {
 } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
 
-// STYLED COMPONENTS
 const PageContainer = styled.div`
   min-height: 100vh;
   background: ${props => props.theme.colors.neutral[50]};
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 `;
 
-// NAVBAR
 const Navbar = styled.nav`
   background: white;
   border-bottom: 1px solid ${props => props.theme.colors.neutral[200]};
@@ -192,7 +190,6 @@ const DropdownHeader = styled.div`
   letter-spacing: 0.05em;
 `;
 
-// ADMIN CONTENT
 const AdminContent = styled.div`
   max-width: 1400px;
   margin: 0 auto;
@@ -853,7 +850,7 @@ const EspacosAdminPage = () => {
           <NavContent>
             <Logo onClick={navigateToHome}>
               <Building size={24} />
-              Sistema de Gerenciamento
+              SpaceHub
             </Logo>
           </NavContent>
         </Navbar>

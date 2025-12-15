@@ -106,7 +106,7 @@ const LoginPage = () => {
       <LoginCard>
         <CardHeader>
           <Logo>
-            <h1>SpaceManager</h1>
+            <h1>SpaceHub</h1>
             <p>Acesse sua conta para continuar</p>
           </Logo>
         </CardHeader>

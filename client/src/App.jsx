@@ -4,23 +4,16 @@ import { ThemeProvider } from 'styled-components';
 import GlobalStyles from './styles/GlobalStyles';
 import { theme } from './styles/theme';
 import { AuthProvider } from './hooks/useAuth';
-
-// Layout Components
 import Footer from './components/layout/Footer';
-
-// Pages
 import AgendaPage from './pages/AgendaPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import EspacosAdminPage from './pages/EspacosAdminPage';
 import PrivateRoute from './components/auth/PrivateRoute';
 import ProfilePage from './pages/ProfilePage';
-
-// NOVAS PÁGINAS DE ADMIN (precisa criar)
 import DashboardAdminPage from './pages/DashboardAdminPage';
 import UsuariosAdminPage from './pages/UsuariosAdminPage';
 
-// Componente Layout Principal
 const MainLayout = ({ children }) => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
@@ -45,12 +38,11 @@ function App() {
                 <AgendaPage />
               </MainLayout>
             } />
-            
+          
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
             {/* Rotas Protegidas para Usuários Comuns */}
-
             <Route path="/profile" element={
               <PrivateRoute>
                 <MainLayout>
@@ -59,7 +51,7 @@ function App() {
               </PrivateRoute>
             } />
 
-            {/* ROTAS DE ADMINISTRAÇÃO */}
+            {/* Rotas de admin */}
             <Route path="/admin/dashboard" element={
               <PrivateRoute adminOnly={true}>
                 <MainLayout>

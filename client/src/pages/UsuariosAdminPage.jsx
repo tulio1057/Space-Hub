@@ -725,7 +725,7 @@ const UsuariosAdminPage = () => {
     total: usuarios.length,
     admins: usuarios.filter(u => u.role === 'admin').length,
     clientes: usuarios.filter(u => u.role === 'cliente').length,
-    ativos: usuarios.length // Você pode adicionar lógica para usuários ativos
+    ativos: usuarios.length 
   };
 
   // Navegação

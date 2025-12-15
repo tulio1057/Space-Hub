@@ -392,6 +392,96 @@ const CalendarContainer = styled.div`
   }
 `;
 
+// ESTILOS GLOBAIS DO CALENDÁRIO - CORREÇÃO AQUI!
+const GlobalCalendarStyles = styled.div`
+  /* Estilos dos eventos (caixinhas coloridas) */
+  .rbc-event {
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    border: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+    cursor: pointer !important;
+  }
+
+  .rbc-event-label {
+    display: none;
+  }
+
+  .rbc-event-content {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rbc-selected {
+    opacity: 0.9 !important;
+  }
+
+  /* Dia atual */
+  .rbc-today {
+    background-color: #eff6ff !important;
+  }
+
+  /* Cabeçalhos dos dias */
+  .rbc-header {
+    padding: 10px 4px;
+    font-weight: 600;
+    color: #1e293b;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  /* Container do mês */
+  .rbc-month-view {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* Dias fora do mês atual */
+  .rbc-off-range {
+    color: #cbd5e1;
+  }
+
+  .rbc-off-range-bg {
+    background: #f8fafc;
+  }
+
+  /* Células do calendário */
+  .rbc-day-bg {
+    border-left: 1px solid #e2e8f0;
+  }
+
+  .rbc-month-row {
+    border-top: 1px solid #e2e8f0;
+    overflow: visible;
+  }
+
+  /* Hover nos eventos */
+  .rbc-event:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  /* Botão "mais eventos" */
+  .rbc-show-more {
+    background: #f1f5f9;
+    color: #667eea;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin: 2px;
+    font-size: 0.75rem;
+  }
+
+  .rbc-show-more:hover {
+    background: #e0e7ff;
+    color: #4f46e5;
+  }
+`;
+
 const Sidebar = styled.div`
   display: flex;
   flex-direction: column;
@@ -791,11 +881,12 @@ const AgendaPage = () => {
     return {
       style: {
         backgroundColor: colors[tipo] || colors.default,
-        borderRadius: "8px",
+        borderRadius: "6px",
         color: "white",
-        padding: "6px 10px",
+        padding: "4px 8px",
         fontSize: "0.75rem",
         fontWeight: "500",
+        border: "none",
       },
     };
   };
@@ -1012,7 +1103,7 @@ const AgendaPage = () => {
         <NavContent>
           <Logo onClick={() => navigate("/")}>
             <CalendarIcon size={24} />
-            Sistema de Gerenciamento
+            SpaceHub
           </Logo>
 
           <MobileMenuButton onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
@@ -1115,38 +1206,40 @@ const AgendaPage = () => {
             {loading ? (
               <div style={{ textAlign: "center", padding: "3rem" }}>Carregando calendário...</div>
             ) : (
-              <Calendar
-                localizer={localizer}
-                events={events}
-                startAccessor="start"
-                endAccessor="end"
-                style={{ height: "100%" }}
-                date={currentDate}
-                view={currentView}
-                onNavigate={setCurrentDate}
-                onView={setCurrentView}
-                components={{ toolbar: CustomToolbar }}
-                eventPropGetter={eventStyleGetter}
-                messages={{
-                  next: "Próximo",
-                  previous: "Anterior",
-                  today: "Hoje",
-                  month: "Mês",
-                  week: "Semana",
-                  day: "Dia",
-                  agenda: "Agenda",
-                  showMore: (total) => `+${total} mais`,
-                }}
-                onSelectEvent={(event) => {
-                  alert(
-                    `Reserva Detalhada\n\n` +
-                    `Espaço: ${event.espaco?.nome || "Desconhecido"}\n` +
-                    `Propósito: ${event.resource?.proposito || "Não informado"}\n` +
-                    `Início: ${moment(event.start).format("DD/MM/YYYY HH:mm")}\n` +
-                    `Fim: ${moment(event.end).format("DD/MM/YYYY HH:mm")}`
-                  );
-                }}
-              />
+              <GlobalCalendarStyles>
+                <Calendar
+                  localizer={localizer}
+                  events={events}
+                  startAccessor="start"
+                  endAccessor="end"
+                  style={{ height: "100%" }}
+                  date={currentDate}
+                  view={currentView}
+                  onNavigate={setCurrentDate}
+                  onView={setCurrentView}
+                  components={{ toolbar: CustomToolbar }}
+                  eventPropGetter={eventStyleGetter}
+                  messages={{
+                    next: "Próximo",
+                    previous: "Anterior",
+                    today: "Hoje",
+                    month: "Mês",
+                    week: "Semana",
+                    day: "Dia",
+                    agenda: "Agenda",
+                    showMore: (total) => `+${total} mais`,
+                  }}
+                  onSelectEvent={(event) => {
+                    alert(
+                      `Reserva Detalhada\n\n` +
+                      `Espaço: ${event.espaco?.nome || "Desconhecido"}\n` +
+                      `Propósito: ${event.resource?.proposito || "Não informado"}\n` +
+                      `Início: ${moment(event.start).format("DD/MM/YYYY HH:mm")}\n` +
+                      `Fim: ${moment(event.end).format("DD/MM/YYYY HH:mm")}`
+                    );
+                  }}
+                />
+              </GlobalCalendarStyles>
             )}
           </CalendarContainer>
 
