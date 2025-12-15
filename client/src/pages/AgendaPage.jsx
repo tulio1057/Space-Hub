@@ -964,8 +964,12 @@ const AgendaPage = () => {
         return;
       }
 
+      // Lógica de correção do erro 400:
+      // Criamos um novo objeto de payload com apenas os campos necessários,
+      // garantindo que os tipos de dados estejam corretos (datas como ISO string e participantes como número).
       const payload = {
-        ...formData,
+        espacoId: formData.espacoId,
+        proposito: formData.proposito,
         participantes: parseInt(formData.participantes, 10),
         inicio: moment(formData.inicio).toISOString(),
         fim: moment(formData.fim).toISOString(),
@@ -977,7 +981,9 @@ const AgendaPage = () => {
       reloadReservas();
     } catch (error) {
       console.error("Erro ao criar reserva:", error);
-      setModalError(error.response?.data?.mensagem || "Erro ao criar reserva. Verifique os dados.");
+      // Tentativa de extrair uma mensagem de erro mais legível do servidor
+      const serverMessage = error.response?.data?.mensagem || error.response?.data?.error || "Erro desconhecido.";
+      setModalError(`Erro ao criar reserva: ${serverMessage}`);
     } finally {
       setSubmitting(false);
     }
