@@ -846,24 +846,15 @@ const AgendaPage = () => {
 
   const filteredReservas = useMemo(() => {
     if (!Array.isArray(reservas)) return [];
-    
-    // Se nenhum tipo de espaço estiver selecionado, não aplicamos o filtro de tipo.
-    // Se todos os tipos disponíveis estiverem selecionados, também não aplicamos o filtro de tipo,
-    // pois o objetivo é mostrar todos.
-    const allTypesSelected = espacos.length > 0 && selectedTipos.length === new Set(espacos.map(e => e.tipo)).size;
-    const shouldFilterByType = selectedTipos.length > 0 && !allTypesSelected;
-
     return reservas.filter((reserva) => {
       // Filtro por espaço específico
       if (selectedEspaco !== "all" && reserva.espacoId !== selectedEspaco) {
         return false;
       }
       
-      // Filtro por tipo de espaço (Lógica Corrigida)
-      if (shouldFilterByType) {
+      // Filtro por tipo de espaço
+      if (selectedTipos.length > 0) {
         const espaco = espacos.find((e) => e._id === reserva.espacoId);
-        // Se o espaço não for encontrado OU o tipo do espaço não estiver nos tipos selecionados,
-        // a reserva é filtrada.
         if (!espaco || !selectedTipos.includes(espaco.tipo)) {
           return false;
         }
@@ -890,92 +881,115 @@ const AgendaPage = () => {
       const espaco = espacos.find((e) => e._id === reserva.espacoId);
       return {
         id: reserva._id,
-        title: `${espaco?.nome || "Espaço Desconhecido"} - ${reserva.proposito}`,
+        title: `${espaco?.nome || "Espaço"}: ${reserva.proposito || ""}`,
         start: new Date(reserva.inicio),
         end: new Date(reserva.fim),
         resource: reserva,
-        espaco: espaco,
+        espaco,
       };
     });
   }, [filteredReservas, espacos]);
 
   const eventStyleGetter = (event) => {
-    let backgroundColor = "#667eea"; // Cor padrão
-    if (event.espaco?.tipo === "Sala de Reunião") {
-      backgroundColor = "#38bdf8"; // Azul claro
-    } else if (event.espaco?.tipo === "Auditório") {
-      backgroundColor = "#f472b6"; // Rosa
-    } else if (event.espaco?.tipo === "Laboratório") {
-      backgroundColor = "#f59e0b"; // Amarelo
-    } else if (event.espaco?.tipo === "Sala de Aula") {
-      backgroundColor = "#10b981"; // Verde
-    }
+    const tipo = event.espaco?.tipo || "default";
+    const colors = {
+      sala_reuniao: "#667eea",
+      auditorio: "#764ba2",
+      laboratorio: "#f56565",
+      sala_aula: "#48bb78",
+      escritorio: "#f59e0b",
+      sala_treinamento: "#10b981",
+      espaco_eventos: "#8b5cf6",
+      outro: "#6b7280",
+      default: "#a0aec0",
+    };
 
     return {
       style: {
-        backgroundColor,
+        backgroundColor: colors[tipo] || colors.default,
+        borderRadius: "6px",
+        color: "white",
+        padding: "4px 8px",
+        fontSize: "0.75rem",
+        fontWeight: "500",
+        border: "none",
+        boxShadow: "0 1px 3px rgba(0, 0, 0, 0.12)",
       },
     };
   };
 
-  const handleSelectSlot = ({ start, end }) => {
-    if (!isAdmin) {
-      alert("Apenas administradores podem criar reservas diretamente no calendário.");
-      return;
-    }
-    setFormData({
-      ...formData,
-      inicio: moment(start).format("YYYY-MM-DDTHH:mm"),
-      fim: moment(end).format("YYYY-MM-DDTHH:mm"),
-    });
-    setShowModal(true);
-  };
+  const tiposUnicos = useMemo(() => {
+    return [...new Set(espacos.map((e) => e.tipo))];
+  }, [espacos]);
 
-  const handleSelectEvent = (event) => {
-    // Lógica de visualização de detalhes do evento
-    alert(
-      `Reserva Detalhada\n\n` +
-      `Espaço: ${event.espaco?.nome || "Desconhecido"}\n` +
-      `Propósito: ${event.resource?.proposito || "Não informado"}\n` +
-      `Início: ${moment(event.start).format("DD/MM/YYYY HH:mm")}\n` +
-      `Fim: ${moment(event.end).format("DD/MM/YYYY HH:mm")}`
+  const toggleTipoFilter = (tipo) => {
+    setSelectedTipos((prev) =>
+      prev.includes(tipo) ? prev.filter((t) => t !== tipo) : [...prev, tipo]
     );
   };
 
-  const handleFormChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const validateReservation = () => {
+    if (!formData.espacoId) {
+      setModalError("Selecione um espaço para reserva");
+      return false;
+    }
+    const inicio = new Date(formData.inicio);
+    const fim = new Date(formData.fim);
+    if (inicio >= fim) {
+      setModalError("A data de término deve ser posterior à data de início");
+      return false;
+    }
+    if (fim - inicio > 4 * 60 * 60 * 1000) {
+      setModalError("A reserva não pode exceder 4 horas");
+      return false;
+    }
+    const conflito = reservas.some((r) => {
+      if (r.espacoId !== formData.espacoId) return false;
+      const rInicio = new Date(r.inicio);
+      const rFim = new Date(r.fim);
+      return inicio < rFim && fim > rInicio;
     });
+    if (conflito) {
+      setModalError("Já existe uma reserva neste horário para o espaço selecionado");
+      return false;
+    }
+    return true;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitting(true);
     setModalError("");
     setModalSuccess("");
+    if (!validateReservation()) return;
 
+    setSubmitting(true);
     try {
-      // Validação básica
-      if (!formData.espacoId || !formData.proposito || !formData.participantes) {
-        setModalError("Todos os campos são obrigatórios.");
-        return;
-      }
-
-      const payload = {
-        ...formData,
-        participantes: parseInt(formData.participantes, 10),
-        inicio: moment(formData.inicio).toISOString(),
-        fim: moment(formData.fim).toISOString(),
-      };
-
-      await api.post("/api/reservas", payload);
-      setModalSuccess("Reserva criada com sucesso!");
-      setShowModal(false);
-      reloadReservas();
+      await api.post("/api/reservas", {
+        espacoId: formData.espacoId,
+        usuarioId: user?._id,
+        inicio: formData.inicio,
+        fim: formData.fim,
+        proposito: formData.proposito,
+        participantes: formData.participantes,
+      });
+      setModalSuccess("Reserva realizada com sucesso!");
+      setTimeout(() => {
+        setShowModal(false);
+        reloadReservas();
+        setFormData({
+          espacoId: "",
+          inicio: moment().format("YYYY-MM-DDTHH:mm"),
+          fim: moment().add(1, "hour").format("YYYY-MM-DDTHH:mm"),
+          proposito: "",
+          participantes: "",
+        });
+      }, 1500);
     } catch (error) {
-      console.error("Erro ao criar reserva:", error);
-      setModalError(error.response?.data?.mensagem || "Erro ao criar reserva. Verifique os dados.");
+      setModalError(error.response?.data?.message || "Erro ao fazer reserva");
     } finally {
       setSubmitting(false);
     }
@@ -984,17 +998,6 @@ const AgendaPage = () => {
   const handleLogout = () => {
     logout();
     navigate("/login");
-  };
-
-  const availableTipos = useMemo(() => {
-    const tipos = espacos.map((e) => e.tipo).filter(Boolean);
-    return [...new Set(tipos)];
-  }, [espacos]);
-
-  const handleTipoToggle = (tipo) => {
-    setSelectedTipos((prev) =>
-      prev.includes(tipo) ? prev.filter((t) => t !== tipo) : [...prev, tipo]
-    );
   };
 
   const getUserInitial = () => (user?.nome ? user.nome.charAt(0).toUpperCase() : "U");
@@ -1250,9 +1253,15 @@ const AgendaPage = () => {
                     agenda: "Agenda",
                     showMore: (total) => `+${total} mais`,
                   }}
-                  onSelectEvent={handleSelectEvent}
-                  selectable
-                  onSelectSlot={handleSelectSlot}
+                  onSelectEvent={(event) => {
+                    alert(
+                      `Reserva Detalhada\n\n` +
+                      `Espaço: ${event.espaco?.nome || "Desconhecido"}\n` +
+                      `Propósito: ${event.resource?.proposito || "Não informado"}\n` +
+                      `Início: ${moment(event.start).format("DD/MM/YYYY HH:mm")}\n` +
+                      `Fim: ${moment(event.end).format("DD/MM/YYYY HH:mm")}`
+                    );
+                  }}
                 />
               </GlobalCalendarStyles>
             )}
@@ -1289,127 +1298,151 @@ const AgendaPage = () => {
                 </Select>
               </div>
 
-              <div style={{ marginBottom: "1rem" }}>
+              <div>
                 <div style={{ fontSize: "0.75rem", fontWeight: "600", color: "#64748b", marginBottom: "0.5rem" }}>
                   Tipo de Espaço
                 </div>
                 <FilterTags>
-                  {availableTipos.map((tipo) => (
-                    <FilterTag
-                      key={tipo}
-                      $active={selectedTipos.includes(tipo)}
-                      onClick={() => handleTipoToggle(tipo)}
-                    >
-                      {tipo}
+                  {tiposUnicos.map((tipo) => {
+                    const tipoLabels = {
+                      sala_reuniao: "Sala de Reunião",
+                      auditorio: "Auditório",
+                      laboratorio: "Laboratório",
+                      sala_aula: "Sala de Aula",
+                      escritorio: "Escritório",
+                      sala_treinamento: "Sala de Treinamento",
+                      espaco_eventos: "Espaço de Eventos",
+                      outro: "Outro"
+                    };
+                    
+                    return (
+                      <FilterTag
+                        key={tipo}
+                        $active={selectedTipos.includes(tipo)}
+                        onClick={() => toggleTipoFilter(tipo)}
+                      >
+                        {tipoLabels[tipo] || tipo}
+                      </FilterTag>
+                    );
+                  })}
+                  {selectedTipos.length > 0 && (
+                    <FilterTag onClick={() => setSelectedTipos([])} style={{ background: "#dc2626", color: "white" }}>
+                      Limpar
                     </FilterTag>
-                  ))}
+                  )}
                 </FilterTags>
               </div>
             </ControlCard>
 
+            <ReserveButton onClick={() => setShowModal(true)} disabled={loading}>
+              <Plus size={20} /> Nova Reserva
+            </ReserveButton>
+
             <ControlCard>
-              <ReserveButton onClick={() => setShowModal(true)}>
-                <Plus size={20} /> Nova Reserva
-              </ReserveButton>
+              <ControlTitle><Check size={16} /> Status do Sistema</ControlTitle>
+              <div style={{ marginTop: "1rem", fontSize: "0.875rem", color: "#475569" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
+                  <div style={{ width: "8px", height: "8px", background: "#10b981", borderRadius: "50%" }}></div>
+                  Sistema operacional
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
+                  <div style={{ width: "8px", height: "8px", background: "#667eea", borderRadius: "50%" }}></div>
+                  {filteredReservas.length} reservas filtradas
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <div style={{ width: "8px", height: "8px", background: "#f59e0b", borderRadius: "50%" }}></div>
+                  {espacos.length} espaços disponíveis
+                </div>
+              </div>
             </ControlCard>
           </Sidebar>
         </ContentGrid>
       </MainContent>
 
       {showModal && (
-        <ModalOverlay>
-          <ModalContainer>
+        <ModalOverlay onClick={() => setShowModal(false)}>
+          <ModalContainer onClick={(e) => e.stopPropagation()}>
             <ModalHeader>
-              <ModalTitle>Criar Nova Reserva</ModalTitle>
+              <ModalTitle>Nova Reserva</ModalTitle>
               <ModalClose onClick={() => setShowModal(false)}>
-                <X size={24} />
+                <X size={20} />
               </ModalClose>
             </ModalHeader>
 
             {modalError && (
               <Alert className="error">
-                <AlertCircle size={20} />
-                {modalError}
+                <AlertCircle size={18} /> {modalError}
               </Alert>
             )}
             {modalSuccess && (
               <Alert className="success">
-                <Check size={20} />
-                {modalSuccess}
+                <Check size={18} /> {modalSuccess}
               </Alert>
             )}
 
             <form onSubmit={handleSubmit}>
               <FormGroup>
-                <FormLabel htmlFor="espacoId">Espaço</FormLabel>
-                <Select
-                  id="espacoId"
-                  name="espacoId"
-                  value={formData.espacoId}
-                  onChange={handleFormChange}
-                  required
-                >
-                  <option value="">Selecione um Espaço</option>
+                <FormLabel><MapPin size={16} /> Espaço</FormLabel>
+                <Select name="espacoId" value={formData.espacoId} onChange={handleChange} required>
+                  <option value="">Selecione um espaço</option>
                   {espacos.map((espaco) => (
                     <option key={espaco._id} value={espaco._id}>
-                      {espaco.nome} ({espaco.tipo})
+                      {espaco.nome} ({espaco.tipo}) - Capacidade: {espaco.capacidade || "N/A"}
                     </option>
                   ))}
                 </Select>
               </FormGroup>
 
-              <FormGroup>
-                <FormLabel htmlFor="inicio">Início</FormLabel>
-                <FormInput
-                  type="datetime-local"
-                  id="inicio"
-                  name="inicio"
-                  value={formData.inicio}
-                  onChange={handleFormChange}
-                  required
-                />
-              </FormGroup>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+                <FormGroup>
+                  <FormLabel><Clock size={16} /> Início</FormLabel>
+                  <FormInput
+                    type="datetime-local"
+                    name="inicio"
+                    value={formData.inicio}
+                    onChange={handleChange}
+                    required
+                    min={moment().format("YYYY-MM-DDTHH:mm")}
+                  />
+                </FormGroup>
+                <FormGroup>
+                  <FormLabel><Clock size={16} /> Fim</FormLabel>
+                  <FormInput
+                    type="datetime-local"
+                    name="fim"
+                    value={formData.fim}
+                    onChange={handleChange}
+                    required
+                    min={formData.inicio}
+                  />
+                </FormGroup>
+              </div>
 
               <FormGroup>
-                <FormLabel htmlFor="fim">Fim</FormLabel>
-                <FormInput
-                  type="datetime-local"
-                  id="fim"
-                  name="fim"
-                  value={formData.fim}
-                  onChange={handleFormChange}
-                  required
-                />
-              </FormGroup>
-
-              <FormGroup>
-                <FormLabel htmlFor="proposito">Propósito da Reserva</FormLabel>
+                <FormLabel><Users size={16} /> Propósito</FormLabel>
                 <FormTextarea
-                  id="proposito"
                   name="proposito"
                   value={formData.proposito}
-                  onChange={handleFormChange}
-                  placeholder="Ex: Reunião de equipe, Workshop de UX, Aula de laboratório"
+                  onChange={handleChange}
+                  placeholder="Descreva o motivo da reserva"
                   required
                 />
               </FormGroup>
 
               <FormGroup>
-                <FormLabel htmlFor="participantes">Número de Participantes</FormLabel>
+                <FormLabel><Users size={16} /> Número de Participantes</FormLabel>
                 <FormInput
                   type="number"
-                  id="participantes"
                   name="participantes"
                   value={formData.participantes}
-                  onChange={handleFormChange}
-                  placeholder="Ex: 10"
+                  onChange={handleChange}
+                  placeholder="Quantidade estimada"
                   min="1"
-                  required
                 />
               </FormGroup>
 
               <FormButton type="submit" disabled={submitting}>
-                {submitting ? "Reservando..." : "Confirmar Reserva"}
+                {submitting ? "Processando..." : "Confirmar Reserva"}
               </FormButton>
             </form>
           </ModalContainer>
