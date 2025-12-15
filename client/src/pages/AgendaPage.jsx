@@ -392,7 +392,6 @@ const CalendarContainer = styled.div`
   }
 `;
 
-// ESTILOS GLOBAIS DO CALENDÁRIO - CORREÇÃO AQUI!
 const GlobalCalendarStyles = styled.div`
   /* Estilos dos eventos (caixinhas coloridas) */
   .rbc-event {
@@ -403,20 +402,26 @@ const GlobalCalendarStyles = styled.div`
     border: none !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
     cursor: pointer !important;
+    transition: all 0.2s ease !important;
   }
 
   .rbc-event-label {
-    display: none;
+    display: none !important;
   }
 
   .rbc-event-content {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    color: white !important;
   }
 
   .rbc-selected {
     opacity: 0.9 !important;
+  }
+
+  .rbc-selected .rbc-event-content {
+    color: white !important;
   }
 
   /* Dia atual */
@@ -842,10 +847,31 @@ const AgendaPage = () => {
   const filteredReservas = useMemo(() => {
     if (!Array.isArray(reservas)) return [];
     return reservas.filter((reserva) => {
-      if (selectedEspaco !== "all" && reserva.espacoId !== selectedEspaco) return false;
-      const espaco = espacos.find((e) => e._id === reserva.espacoId);
-      if (selectedTipos.length > 0 && espaco && !selectedTipos.includes(espaco.tipo)) return false;
-      if (searchTerm && !reserva.proposito?.toLowerCase().includes(searchTerm.toLowerCase())) return false;
+      // Filtro por espaço específico
+      if (selectedEspaco !== "all" && reserva.espacoId !== selectedEspaco) {
+        return false;
+      }
+      
+      // Filtro por tipo de espaço
+      if (selectedTipos.length > 0) {
+        const espaco = espacos.find((e) => e._id === reserva.espacoId);
+        if (!espaco || !selectedTipos.includes(espaco.tipo)) {
+          return false;
+        }
+      }
+      
+      // Filtro por busca textual
+      if (searchTerm) {
+        const espaco = espacos.find((e) => e._id === reserva.espacoId);
+        const searchLower = searchTerm.toLowerCase();
+        const matchProposito = reserva.proposito?.toLowerCase().includes(searchLower);
+        const matchEspaco = espaco?.nome?.toLowerCase().includes(searchLower);
+        
+        if (!matchProposito && !matchEspaco) {
+          return false;
+        }
+      }
+      
       return true;
     });
   }, [reservas, selectedEspaco, espacos, selectedTipos, searchTerm]);
@@ -887,6 +913,7 @@ const AgendaPage = () => {
         fontSize: "0.75rem",
         fontWeight: "500",
         border: "none",
+        boxShadow: "0 1px 3px rgba(0, 0, 0, 0.12)",
       },
     };
   };
@@ -1098,7 +1125,6 @@ const AgendaPage = () => {
 
   return (
     <PageContainer>
-      {/* NAVBAR */}
       <Navbar>
         <NavContent>
           <Logo onClick={() => navigate("/")}>
@@ -1168,7 +1194,6 @@ const AgendaPage = () => {
         </NavContent>
       </Navbar>
 
-      {/* HEADER */}
       <Header>
         <HeaderContent>
           <Title>Gerenciamento de Espaços Inteligente</Title>
@@ -1199,7 +1224,6 @@ const AgendaPage = () => {
         </HeaderContent>
       </Header>
 
-      {/* MAIN CONTENT */}
       <MainContent>
         <ContentGrid>
           <CalendarContainer>
@@ -1244,7 +1268,6 @@ const AgendaPage = () => {
           </CalendarContainer>
 
           <Sidebar>
-            {/* CONTROLES LATERAIS */}
             <ControlCard>
               <ControlHeader>
                 <ControlTitle><Search size={16} /> Buscar Reservas</ControlTitle>
@@ -1280,15 +1303,28 @@ const AgendaPage = () => {
                   Tipo de Espaço
                 </div>
                 <FilterTags>
-                  {tiposUnicos.map((tipo) => (
-                    <FilterTag
-                      key={tipo}
-                      $active={selectedTipos.includes(tipo)}
-                      onClick={() => toggleTipoFilter(tipo)}
-                    >
-                      {tipo}
-                    </FilterTag>
-                  ))}
+                  {tiposUnicos.map((tipo) => {
+                    const tipoLabels = {
+                      sala_reuniao: "Sala de Reunião",
+                      auditorio: "Auditório",
+                      laboratorio: "Laboratório",
+                      sala_aula: "Sala de Aula",
+                      escritorio: "Escritório",
+                      sala_treinamento: "Sala de Treinamento",
+                      espaco_eventos: "Espaço de Eventos",
+                      outro: "Outro"
+                    };
+                    
+                    return (
+                      <FilterTag
+                        key={tipo}
+                        $active={selectedTipos.includes(tipo)}
+                        onClick={() => toggleTipoFilter(tipo)}
+                      >
+                        {tipoLabels[tipo] || tipo}
+                      </FilterTag>
+                    );
+                  })}
                   {selectedTipos.length > 0 && (
                     <FilterTag onClick={() => setSelectedTipos([])} style={{ background: "#dc2626", color: "white" }}>
                       Limpar
@@ -1323,7 +1359,6 @@ const AgendaPage = () => {
         </ContentGrid>
       </MainContent>
 
-      {/* MODAL DE NOVA RESERVA */}
       {showModal && (
         <ModalOverlay onClick={() => setShowModal(false)}>
           <ModalContainer onClick={(e) => e.stopPropagation()}>
