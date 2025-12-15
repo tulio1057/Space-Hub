@@ -342,58 +342,6 @@ const Alert = styled.div`
   }
 `;
 
-const StatsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-`;
-
-const StatItem = styled.div`
-  text-align: center;
-  padding: 1.5rem 1rem;
-  background: ${props => props.theme.colors.neutral[50]};
-  border-radius: ${props => props.theme.radii.lg};
-  border: 1px solid ${props => props.theme.colors.neutral[200]};
-  
-  .stat-value {
-    font-size: 2rem;
-    font-weight: 700;
-    color: ${props => props.theme.colors.primary[600]};
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-  
-  .stat-label {
-    font-size: 0.75rem;
-    color: ${props => props.theme.colors.neutral[500]};
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-`;
-
-const RecentActivity = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 1.5rem;
-`;
-
-const ActivityItem = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  background: ${props => props.theme.colors.neutral[50]};
-  border-radius: ${props => props.theme.radii.lg};
-  border: 1px solid ${props => props.theme.colors.neutral[200]};
-  
-  svg {
-    flex-shrink: 0;
-    color: ${props => props.theme.colors.primary[500]};
-  }
-`;
-
 const ProfilePage = () => {
   const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
@@ -403,6 +351,15 @@ const ProfilePage = () => {
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  
+  const [userStats, setUserStats] = useState({
+    totalReservas: 0,
+    reservasMes: 0,
+    horasTotais: 0,
+    espacosUsados: 0,
+  });
+  
+  const [recentActivities, setRecentActivities] = useState([]);
   
   const [formData, setFormData] = useState({
     nome: '',
@@ -419,6 +376,19 @@ const ProfilePage = () => {
     confirmarSenha: '',
   });
 
+  const loadUserData = useCallback(() => {
+    if (user) {
+      setFormData({
+        nome: user.nome || '',
+        email: user.email || '',
+        telefone: user.telefone || '',
+        departamento: user.departamento || '',
+        cargo: user.cargo || '',
+        bio: user.bio || '',
+      });
+    }
+  }, [user]);
+
   const loadUserStats = useCallback(async () => {
     try {
       setUserStats({
@@ -429,6 +399,14 @@ const ProfilePage = () => {
       });
     } catch (error) {
       console.error("Erro ao carregar estatísticas:", error);
+    }
+  }, []);
+
+  const loadRecentActivities = useCallback(async () => {
+    try {
+      setRecentActivities([]);
+    } catch (error) {
+      console.error("Erro ao carregar atividades:", error);
     }
   }, []);
 
@@ -530,7 +508,6 @@ const ProfilePage = () => {
     navigate("/login");
   };
 
-  // Navegação 
   const navigateToHome = () => {
     navigate("/");
   };
@@ -582,7 +559,6 @@ const ProfilePage = () => {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--neutral-50)' }}>
-      {/*NAVBAR*/}
       <Navbar>
         <NavContent>
           <Logo onClick={navigateToHome}>
@@ -679,7 +655,6 @@ const ProfilePage = () => {
         </NavContent>
       </Navbar>
 
-      {/*CONTEÚDO DO PERFIL*/}
       <div style={{ padding: '2rem' }}>
         <ProfileContainer>
           {success && (
@@ -773,7 +748,6 @@ const ProfilePage = () => {
           </ProfileHeader>
 
           <ProfileGrid>
-            {/* Coluna Esquerda*/}
             <div>
               <ProfileCard>
                 <CardHeader>
@@ -883,9 +857,7 @@ const ProfilePage = () => {
               </ProfileCard>
             </div>
 
-            {/* Coluna Direita */}
             <div>
-              {/* Segurança */}
               <ProfileCard>
                 <CardHeader>
                   <CardTitle>Segurança</CardTitle>
@@ -978,7 +950,6 @@ const ProfilePage = () => {
                 </CardContent>
               </ProfileCard>
 
-              {/* Ações Rápidas */}
               <ProfileCard style={{ marginTop: '2rem' }}>
                 <CardHeader>
                   <CardTitle>Ações Rápidas</CardTitle>
