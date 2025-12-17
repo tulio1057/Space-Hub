@@ -201,10 +201,6 @@ Altere a porta no arquivo .env ou encerre o processo usando a porta
 Verifique se o VITE_API_URL está configurado corretamente no frontend
 ```
 
-## Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
 ## Autor
 
 **Túlio José**
